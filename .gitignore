@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+
+# Local data artifacts — NEVER commit raw expenditure/payroll records to public repos
+data/
+*.parquet
+*.parquet.tmp
+*.csv
+manifest.json
+*.json.tmp
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
