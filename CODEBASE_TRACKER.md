@@ -25,6 +25,8 @@ This project incrementally retrieves public expenditure records from the Univers
 | `tests/test_parsing.py` | Unit tests for currency/date parsing, CSV edge cleaning, month-boundary rollover, HTTPS URL validation, rate-limit floor enforcement, and multi-agency Parquet upsert idempotency. |
 | `data/ua_expenditures.parquet` *(gitignored)* | Consolidated local Zstd-compressed Parquet table sorted by `(source_month, transaction_date, agency, payee)`. |
 | `data/manifest.json` *(gitignored)* | Lightweight JSON state tracking captured `(source_month, agency)` keys, `import_date`, `search_total`, `row_count`, and `pulled_at_utc`. |
+| `ua_expenditures_eda.ipynb` *(gitignored)* | Local interactive EDA Jupyter notebook filtered to `THE UNIVERSITY OF ALABAMA` (Plotly visuals, high-contrast B&W ITables & styled tables, complete FY2024–FY2027 YoY comparisons, and official UA exempt pay-range analysis). |
+| `dashboard/` & `build_dashboard.py` *(gitignored)* | Multi-page theme-separated HTML dashboard (`index.html`, `payroll.html`, `operations.html`, `capital.html`, `overhead.html`) generated from `data/ua_expenditures.parquet` for `THE UNIVERSITY OF ALABAMA`. |
 
 ---
 
@@ -64,7 +66,7 @@ This project incrementally retrieves public expenditure records from the Univers
 * **Strict HTTPS & TLS Verification:** `validate_https_url()` rejects non-HTTPS URLs (`http://`, `file://`) and `OpenUAClient` uses `ssl.create_default_context()`.
 * **Bounded Response Size:** Caps individual HTTP responses at 100 MiB to guard against memory exhaustion.
 * **Single-Threaded Polite Pacing:** Enforces a minimum delay between every HTTP request (`--delay`, default `1.5s`, hard floor `0.5s`) plus random jitter (`0.0–0.4s`), with exponential backoff on HTTP `429`/`5xx` and transient network errors.
-* **Payroll PII Exclusion:** `.gitignore` ignores `data/`, `*.parquet`, `*.csv`, and `manifest.json` so employee payroll names and amounts are never committed to a public repository.
+* **Payroll PII Exclusion:** `.gitignore` ignores `data/`, `*.parquet`, `*.csv`, `manifest.json`, `ua_expenditures_eda.ipynb`, `*.ipynb`, `.ipynb_checkpoints/`, `dashboard/`, `*.html`, and `build_dashboard.py` so employee payroll names and amounts (including executed notebook and HTML dashboard outputs) are never committed to a public repository.
 
 ---
 
@@ -72,4 +74,6 @@ This project incrementally retrieves public expenditure records from the Univers
 
 | Date | Commit / Version | Files Changed | Summary |
 |---|---|---|---|
+| 2026-12-18 | `pending` | `.gitignore`, `CODEBASE_TRACKER.md` | Added `dashboard/`, `*.html`, and `build_dashboard.py` to `.gitignore` alongside local notebooks until dashboard design & employee anonymization are finalized, and updated `CODEBASE_TRACKER.md`. |
+| 2026-12-18 | `pending` | `.gitignore`, `CODEBASE_TRACKER.md` | Added `ua_expenditures_eda.ipynb`, `*.ipynb`, and `.ipynb_checkpoints/` to `.gitignore` to keep local payroll-profiling EDA notebooks out of git, and documented the local EDA notebook in `CODEBASE_TRACKER.md`. |
 | 2026-12-18 | `initial` (`v0.2.0`) | `src/open_ua/*`, `tests/test_parsing.py`, `pyproject.toml`, `.gitignore`, `README.md`, `CODEBASE_TRACKER.md`, `AGENTS.md` | Initial repository commit: hardened HTTPS/TLS & response-size limits, single-threaded polite rate limiting + exponential backoff, ViewState caching + short-circuit agency probing + 1-CSV combined backfill + periodic checkpointing, `import_date` capture & atomic Zstd Parquet upsert, strict `.gitignore` for payroll PII, and agent codebase tracker. |

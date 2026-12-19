@@ -16,6 +16,14 @@ data/
 manifest.json
 *.json.tmp
 
+# Exploratory notebooks & draft HTML dashboards — NEVER commit payroll names & amounts
+ua_expenditures_eda.ipynb
+*.ipynb
+.ipynb_checkpoints/
+dashboard/
+*.html
+build_dashboard.py
+
 # Secrets & environment files
 .env
 .env.*
