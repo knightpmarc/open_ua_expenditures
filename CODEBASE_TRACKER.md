@@ -26,7 +26,8 @@ This project incrementally retrieves public expenditure records from the Univers
 | `data/ua_expenditures.parquet` *(gitignored)* | Consolidated local Zstd-compressed Parquet table sorted by `(source_month, transaction_date, agency, payee)`. |
 | `data/manifest.json` *(gitignored)* | Lightweight JSON state tracking captured `(source_month, agency)` keys, `import_date`, `search_total`, `row_count`, and `pulled_at_utc`. |
 | `ua_expenditures_eda.ipynb` *(gitignored)* | Local interactive EDA Jupyter notebook filtered to `THE UNIVERSITY OF ALABAMA` (Plotly visuals, high-contrast B&W ITables & styled tables, complete FY2024–FY2027 YoY comparisons, and official UA exempt pay-range analysis). |
-| `dashboard/` & `build_dashboard.py` *(gitignored)* | Multi-page theme-separated HTML dashboard (`index.html`, `payroll.html`, `operations.html`, `capital.html`, `overhead.html`) generated from `data/ua_expenditures.parquet` for `THE UNIVERSITY OF ALABAMA`. |
+| `dashboard/` & `build_dashboard.py` *(gitignored)* | Multi-page theme-separated HTML dashboard (`index.html`, `payroll.html`, `operations.html`, `capital.html`, `overhead.html`, `transactions.html`) generated from `data/ua_expenditures.parquet` for `THE UNIVERSITY OF ALABAMA` with `clean_payee` normalization. |
+| `ROADMAP.md` | Agent-resumable analytics & ML roadmap tracking Phase 0 (complete) through Phases 1–4 (transaction-basket clustering, wrong-category detection, Isolation Forest outlier scoring, and anonymized GitHub dashboard publication). |
 
 ---
 
@@ -74,6 +75,7 @@ This project incrementally retrieves public expenditure records from the Univers
 
 | Date | Commit / Version | Files Changed | Summary |
 |---|---|---|---|
+| 2026-12-18 | `pending` | `ROADMAP.md`, `CODEBASE_TRACKER.md` | Added agent-resumable `ROADMAP.md` documenting Phase 0 completion (`clean_payee` 1-digit `no_check` prefix cleanup + `dashboard/transactions.html` receipt/basket tab) and structured Phases 1–4 for clustering, category-misclassification detection, Isolation Forest, and anonymized dashboard publication. |
 | 2026-12-18 | `pending` | `.gitignore`, `CODEBASE_TRACKER.md` | Added `dashboard/`, `*.html`, and `build_dashboard.py` to `.gitignore` alongside local notebooks until dashboard design & employee anonymization are finalized, and updated `CODEBASE_TRACKER.md`. |
 | 2026-12-18 | `pending` | `.gitignore`, `CODEBASE_TRACKER.md` | Added `ua_expenditures_eda.ipynb`, `*.ipynb`, and `.ipynb_checkpoints/` to `.gitignore` to keep local payroll-profiling EDA notebooks out of git, and documented the local EDA notebook in `CODEBASE_TRACKER.md`. |
 | 2026-12-18 | `initial` (`v0.2.0`) | `src/open_ua/*`, `tests/test_parsing.py`, `pyproject.toml`, `.gitignore`, `README.md`, `CODEBASE_TRACKER.md`, `AGENTS.md` | Initial repository commit: hardened HTTPS/TLS & response-size limits, single-threaded polite rate limiting + exponential backoff, ViewState caching + short-circuit agency probing + 1-CSV combined backfill + periodic checkpointing, `import_date` capture & atomic Zstd Parquet upsert, strict `.gitignore` for payroll PII, and agent codebase tracker. |
